@@ -33,7 +33,7 @@ export default function Hero() {
           {/* Image Sizing & Styling */}
           <div className="w-32 h-40 sm:w-48 sm:h-56 md:w-52 md:h-64 rounded-xl overflow-hidden border-4 border-blue-500 shadow-2xl shadow-blue-500/30">
             <Image
-              src="/avatar-placeholder.png"
+              src="/images/profile.jpg"
               alt="Brian Kimeli"
               width={208} 
               height={256} 
