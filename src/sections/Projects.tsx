@@ -3,6 +3,20 @@ import { motion } from "framer-motion";
 
 const projects = [
   {
+    title: "Shilingi",
+    description:
+      "An offline-first personal finance app that automatically parses M-Pesa transaction SMS on-device, instantly turning raw financial messages into clean, actionable spending insights and interactive charts.",
+    tech: ["Kotlin", "Jetpack Compose", "Room DB", "MVVM Architecture"],
+    link: "https://play.google.com/store/apps/details?id=com.finesse.shilingi",
+  },
+  {
+    title: "Uwazi254",
+    description:
+      "Transparency-focused web platform built with Django and TypeScript to display open data interactively.",
+    tech: ["Django", "TypeScript", "PostgreSQL"],
+    link: "https://github.com/BrianKimeli/Uwazi254",
+  },
+  {
     title: "EchoSpace",
     description:
       "An AI-driven social hub that curates discussions, analyzes sentiment, and generates factual content.",
@@ -15,20 +29,6 @@ const projects = [
       "A real-time Android app for tracking matatus using live GPS data and route analytics.",
     tech: ["Kotlin", "Firebase", "Google Maps API"],
     link: "https://github.com/BrianKimeli/MatatuTrac",
-  },
-  {
-    title: "VeveBase",
-    description:
-      "A web app connecting miraa farmers with clients — enabling seamless delivery and communication.",
-    tech: ["React", "Node.js", "Express", "MongoDB"],
-    link: "https://github.com/BrianKimeli/VeveBase",
-  },
-  {
-    title: "Uwazi254",
-    description:
-      "Transparency-focused web platform built with Django and TypeScript to display open data interactively.",
-    tech: ["Django", "TypeScript", "PostgreSQL"],
-    link: "https://github.com/BrianKimeli/Uwazi254",
   },
 ];
 

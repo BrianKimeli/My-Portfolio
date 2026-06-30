@@ -41,9 +41,7 @@ export default function Contact() {
             Let’s Connect
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
-            Whether you want to collaborate, share ideas, or just say hi —
-            I’m always open to meaningful conversations.
-          </p>
+            I’m always down to chat. Whether you’re looking to hire a developer, want to ask about my projects, or just want to say hello, feel free to drop a line.          </p>
         </motion.div>
 
         {/* Contact Card */}
