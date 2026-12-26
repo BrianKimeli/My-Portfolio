@@ -1,6 +1,6 @@
 # Brian Kimeli - Portfolio
 
-Personal portfolio of **Brian Kimeli**, Software Engineer at **[BURN](https://www.burnstoves.com)**.
+Personal portfolio of **Brian Kimeli**.
 
 **Live site:** [kimeli.vercel.app](https://kimeli.vercel.app)
 
