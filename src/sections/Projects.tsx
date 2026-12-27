@@ -1,9 +1,11 @@
 "use client";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github, Globe, Play } from "lucide-react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import SpotlightCard from "@/components/SpotlightCard";
 import shilingiIcon from "../../public/images/shilingi.png";
+import shilingiTimesBanner from "../../public/images/shilingi-times-banner.png";
+import matatuTracIcon from "../../public/images/matatutrac.jpg";
 
 type ProjectKind = "web" | "play" | "github";
 
@@ -12,39 +14,61 @@ const projects: Array<{
   description: string;
   tech: string[];
   link: string;
+  linkLabel: string;
   kind: ProjectKind;
+  icon?: StaticImageData;
+  iconAlt?: string;
+  footerBadge?: StaticImageData;
+  footerBadgeAlt?: string;
 }> = [
-    {
-      title: "The Shilingi Times",
-      description:
-        "A production finance publication and product web platform built with Next.js and Payload CMS, featuring editor-managed publishing, PostgreSQL storage, structured SEO and RSS feeds.",
-      tech: ["Next.js", "Payload CMS", "TypeScript", "PostgreSQL", "TailwindCSS"],
-      link: "https://shilingi.net",
-      kind: "web",
-    },
     {
       title: "Shilingi",
       description:
-        "An offline-first personal and group finance Android app that parses M-Pesa transaction SMS on-device and syncs shared Chamas in real time, turning financial activity into clean spending insights and interactive charts.",
+        "An offline-first finance app that automatically tracks M-Pesa spending, budgets, and savings goals, and supports shared Chama groups with real-time contribution tracking.",
       tech: ["Kotlin", "Jetpack Compose", "Room DB", "Hilt", "Cloud Firestore"],
       link: "https://play.google.com/store/apps/details?id=com.finesse.shilingi",
+      linkLabel: "View on Google Play Store",
       kind: "play",
+      icon: shilingiIcon,
+      iconAlt: "Shilingi app icon",
+    },
+    {
+      title: "The Shilingi Times",
+      description:
+        "An East African finance publication at shilingi.net powered by an editorial CMS for publishing articles, managing writers and categories, reader comments, newsletters, and RSS feeds.",
+      tech: ["Next.js", "Payload CMS", "TypeScript", "PostgreSQL", "TailwindCSS"],
+      link: "https://shilingi.net",
+      linkLabel: "Visit shilingi.net",
+      kind: "web",
+      footerBadge: shilingiTimesBanner,
+      footerBadgeAlt: "The Shilingi Times masthead",
     },
     {
       title: "Uwazi254",
       description:
-        "Transparency-focused web platform built with Django and TypeScript to display open data interactively.",
-      tech: ["Django", "TypeScript", "PostgreSQL"],
+        "A civic accountability platform where citizens report public service issues by local authorities or governments, track progress openly, and give administrators live analytics and management dashboards.",
+      tech: ["Django", "React", "TypeScript", "PostgreSQL"],
       link: "https://github.com/BrianKimeli/Uwazi254",
+      linkLabel: "View Code on GitHub",
       kind: "github",
     },
     {
-      title: "EchoSpace",
+      title: "MatatuTrac",
       description:
-        "An AI-driven social hub that curates discussions, analyzes sentiment, and generates factual content.",
-      tech: ["React", "Node.js", "AI", "TailwindCSS"],
-      link: "https://github.com/BrianKimeli/echospace",
+        "An Android app connected to physical GPS trackers on real matatus, streaming live vehicle locations, speed, and routes to a real-time map and fleet dashboard.",
+      tech: [
+        "Kotlin",
+        "Jetpack Compose",
+        "IoT / GPS",
+        "Traccar API",
+        "WebSockets",
+        "OpenStreetMap",
+      ],
+      link: "https://github.com/BrianKimeli/MatatuTrac",
+      linkLabel: "View Code on GitHub",
       kind: "github",
+      icon: matatuTracIcon,
+      iconAlt: "MatatuTrac logo",
     },
   ];
 
@@ -84,16 +108,16 @@ export default function Projects() {
                 >
                   <div>
                     <div className="flex items-center gap-3.5 mb-3">
-                      {project.kind === "play" && (
+                      {project.icon && (
                         <div className="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl overflow-hidden bg-gray-950 ring-1 ring-white/10 shadow-md">
                           <Image
-                            src={shilingiIcon}
-                            alt="Shilingi app icon"
+                            src={project.icon}
+                            alt={project.iconAlt ?? `${project.title} logo`}
                             width={56}
                             height={56}
                             sizes="56px"
                             placeholder="blur"
-                            className="object-contain w-full h-full"
+                            className="object-cover w-full h-full"
                           />
                         </div>
                       )}
@@ -118,22 +142,40 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-blue-400 hover:text-blue-300 transition w-fit rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
-                  >
-                    {project.kind === "play" ? (
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                    ) : project.kind === "web" ? (
-                      <Globe className="w-4 h-4" />
-                    ) : (
-                      <Github className="w-4 h-4" />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium border transition w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 ${isLive
+                        ? "bg-blue-500/15 hover:bg-blue-500/25 border-blue-400/35 hover:border-blue-400/60 text-blue-300 hover:text-white"
+                        : "bg-gray-800/70 hover:bg-gray-800 border-gray-700/80 hover:border-blue-400/50 text-gray-200 hover:text-blue-300"
+                        }`}
+                    >
+                      {project.kind === "play" ? (
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                      ) : project.kind === "web" ? (
+                        <Globe className="w-4 h-4" />
+                      ) : (
+                        <Github className="w-4 h-4" />
+                      )}
+                      <span>{project.linkLabel}</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+
+                    {project.footerBadge && (
+                      <div className="h-11 rounded-lg overflow-hidden ring-1 ring-white/15 shadow-md bg-[#fafaf5] opacity-90 group-hover:opacity-100 transition duration-300">
+                        <Image
+                          src={project.footerBadge}
+                          alt={project.footerBadgeAlt ?? `${project.title} banner`}
+                          height={44}
+                          sizes="180px"
+                          placeholder="blur"
+                          className="h-full w-auto object-contain"
+                        />
+                      </div>
                     )}
-                    <span>View Project</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
+                  </div>
                 </SpotlightCard>
               </motion.div>
             );
